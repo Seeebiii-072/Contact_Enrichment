@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkedIn Contact Enrichment</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    LI
+                </div>
+
+                <div class="brand-text">
+                    <strong>ContactIQ</strong>
+                    <span>Enrichment Platform</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-label">
+                    WORKSPACE
+                </div>
+
+                <a href="#dashboard" class="nav-item active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+
+                <a href="#upload" class="nav-item">
+                    <span class="nav-icon">↑</span>
+                    <span>Import Contacts</span>
+                </a>
+
+
+                <a href="#results" class="nav-item">
+                    <span class="nav-icon">☷</span>
+                    <span>Enriched Contacts</span>
+                </a>
+
+
+                <div class="nav-label">
+                    SYSTEM
+                </div>
+
+
+                <a href="#logs" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Processing Logs</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>System Online</strong>
+                        <small>Enrichment engine ready</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+        <main class="main-content">
+
+            <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <div class="breadcrumb">
+                        Workspace / Dashboard
+                    </div>
+
+                    <h1>
+                        Contact Enrichment
+                    </h1>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="api-status">
+                        <span></span>
+                        API Connected
+                    </div>
+
+                    <div class="avatar">
+                        AI
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+            <div class="dashboard" id="dashboard">
+
+
+                <!-- =================================================
+                 PAGE INTRO
+            ================================================== -->
+
+                <section class="page-intro">
+
+                    <div>
+
+                        <h2>
+                            LinkedIn Contact Enrichment
+                        </h2>
+
+                        <p>
+                            Upload your contact list, enrich LinkedIn
+                            profiles and review the generated intelligence.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            👥
+                        </div>
+
+                        <div class="stat-content">
+
+                            <span id="contacts" class="stat-value">
+                                0
+                            </span>
+
+                            <span class="stat-label">
+                                Total Contacts
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <div class="stat-content">
+
+                            <span id="completedCount" class="stat-value">
+                                0
+                            </span>
+
+                            <span class="stat-label">
+                                Processed
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            !
+                        </div>
+
+                        <div class="stat-content">
+
+                            <span id="flaggedCount" class="stat-value">
+                                0
+                            </span>
+
+                            <span class="stat-label">
+                                Flagged
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            %
+                        </div>
+
+                        <div class="stat-content">
+
+                            <span id="avgConfidence" class="stat-value">
+                                0%
+                            </span>
+
+                            <span class="stat-label">
+                                Avg. Confidence
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                 UPLOAD SECTION
+            ================================================== -->
+
+                <section class="panel" id="upload">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="section-icon">
+                                ↑
+                            </div>
+
+                            <div class="panel-title">
+
+                                <h3>
+                                    Import Contact List
+                                </h3>
+
+                                <p>
+                                    Upload an Excel file containing
+                                    your contacts.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="dropZone" class="drop-zone">
+
+                        <input type="file" id="fileInput" accept=".xlsx,.xls">
+
+
+                        <div class="upload-circle">
+                            ↑
+                        </div>
+
+
+                        <h3>
+                            Drop your Excel file here
+                        </h3>
+
+
+                        <p>
+                            or click anywhere in this area to browse
+                        </p>
+
+
+                        <div class="supported-files">
+                            Supported: XLSX, XLS
+                        </div>
+
+
+                        <div id="fileName" class="selected-file">
+                            No file selected
+                        </div>
+
+                    </div>
+
+
+                    <div class="upload-actions">
+
+                        <button id="uploadBtn" class="btn btn-secondary">
+                            <span>↑</span>
+                            Upload File
+                        </button>
+
+
+                        <button id="startBtn" class="btn btn-primary" disabled>
+                            <span>▶</span>
+                            Start Enrichment
+                        </button>
+
+
+                        <a id="downloadBtn" class="btn btn-success hidden" href="/download">
+                            <span>↓</span>
+                            Download CSV
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                 PROCESSING STATUS
+            ================================================== -->
+
+                <section class="processing-grid" id="logs">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Processing Status
+                                </h3>
+
+                                <p>
+                                    Current enrichment job
+                                </p>
+
+                            </div>
+
+
+                            <div id="statusBadge" class="status-badge idle">
+                                <span></span>
+                                Idle
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-area">
+
+                            <div class="progress-info">
+
+                                <span>
+                                    Enrichment Progress
+                                </span>
+
+                                <strong id="progress">
+                                    0%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-steps">
+
+                            <div id="stepUpload" class="process-step active">
+
+                                <div class="step-circle">
+                                    1
+                                </div>
+
+                                <span>
+                                    Upload
+                                </span>
+
+                            </div>
+
+
+                            <div class="step-line"></div>
+
+
+                            <div id="stepProcess" class="process-step">
+
+                                <div class="step-circle">
+                                    2
+                                </div>
+
+                                <span>
+                                    Enrich
+                                </span>
+
+                            </div>
+
+
+                            <div class="step-line"></div>
+
+
+                            <div id="stepComplete" class="process-step">
+
+                                <div class="step-circle">
+                                    3
+                                </div>
+
+                                <span>
+                                    Complete
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOG -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Processing Log
+                                </h3>
+
+                                <p>
+                                    Real-time scraper output
+                                </p>
+
+                            </div>
+
+                            <button id="clearLogBtn" class="icon-button">
+                                Clear
+                            </button>
+
+                        </div>
+
+
+                        <pre id="log">Waiting for file...</pre>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                 RESULTS
+            ================================================== -->
+
+                <section class="panel results-panel" id="results">
+
+                    <div class="results-header">
+
+                        <div>
+
+                            <h3>
+                                Enriched Contacts
+                            </h3>
+
+                            <p>
+                                Review the latest contact enrichment results.
+                            </p>
+
+                        </div>
+
+
+                        <div class="results-actions">
+
+                            <button id="refreshBtn" class="btn btn-secondary small">
+                                ↻ Refresh
+                            </button>
+
+                            <a href="/download" class="btn btn-success small">
+                                ↓ Export CSV
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="table-toolbar">
+
+                        <div class="search-box">
+
+                            <span>
+                                ⌕
+                            </span>
+
+                            <input type="text" id="searchInput" placeholder="Search contacts, organizations, cities...">
+
+                        </div>
+
+
+                        <div class="table-info">
+
+                            Showing
+                            <strong id="visibleCount">
+                                0
+                            </strong>
+                            records
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+
+                    <div class="table-container">
+
+                        <table id="resultsTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Contact
+                                    </th>
+
+                                    <th>
+                                        Organization
+                                    </th>
+
+                                    <th>
+                                        Title
+                                    </th>
+
+                                    <th>
+                                        City
+                                    </th>
+
+                                    <th>
+                                        Department
+                                    </th>
+
+                                    <th>
+                                        Bucket
+                                    </th>
+
+                                    <th>
+                                        Sub Function
+                                    </th>
+
+                                    <th>
+                                        Confidence
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Flag Reason
+                                    </th>
+
+                                    <th>
+                                        LinkedIn
+                                    </th>
+
+                                    <th>
+                                        Background
+                                    </th>
+
+                                    <th>
+                                        Local Context
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="resultsBody">
+
+                                <tr class="empty-row">
+
+                                    <td colspan="13">
+
+                                        <div class="empty-state">
+
+                                            <div class="empty-icon">
+                                                ☷
+                                            </div>
+
+                                            <strong>
+                                                No enriched contacts yet
+                                            </strong>
+
+                                            <span>
+                                                Upload an Excel file and start enrichment.
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+     TOAST
+========================================================== -->
+
+    <div id="toast" class="toast">
+
+        <span id="toastIcon">
+            ✓
+        </span>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+Project: Scraap
+Location: c:\Users\Haseeb Ishtiaq\PycharmProjects\PSEB\Scraap
+
+Overview:
+This project is a LinkedIn contact enrichment web application. It consists of a FastAPI backend, a frontend user interface, and a Python enrichment script. The app allows uploading an Excel file, running LinkedIn enrichment processing, and downloading the generated output CSV.
+
+Main files and responsibilities:
+- app.py
+  - Serves frontend files from frontend/ via FastAPI.
+  - Accepts uploaded Excel files at POST /upload.
+  - Runs linkedin_finder.py at POST /start using subprocess.
+  - Serves output.csv at GET /download.
+  - Contains a commented-out /results endpoint for future CSV viewing.
+
+- linkedin_finder.py
+  - Reads input from SPS-BMS1.xlsx or a provided command-line file path.
+  - Supports both .xlsx and .csv input formats.
+  - Builds LinkedIn search queries for each row using Name, Organization, and Email.
+  - Searches through SERPer results for linkedin.com/in links.
+  - Uses Apify to scrape LinkedIn profile details.
+  - Extracts profile data and local context.
+  - Calls OpenRouter for AI enrichment of profile data and local context.
+  - Validates results and marks records with Flag and Flag Reason.
+  - Appends each processed row to output.csv.
+  - Sleeps 2 seconds between contacts to reduce rate pressure.
+  - Has an active execution path when run directly via python linkedin_finder.py.
+
+- frontend/index.html
+  - The HTML user interface for file upload, enrichment control, log display, and result table.
+  - Includes a modern dashboard layout and table placeholder for enriched contacts.
+
+- frontend/script.js
+  - Handles file selection, drag-and-drop, upload, and start processing.
+  - Sends POST /upload for file upload and POST /start to begin enrichment.
+  - Shows status, progress, logs, and result table data.
+  - Contains a results-loading flow that expects /results, but this endpoint is currently commented out in app.py.
+  - Provides search/filter and statistics in the UI.
+
+- frontend/style.css
+  - Defines UI styling for the dashboard, buttons, cards, table, status indicators, and logs.
+
+- requirements.txt
+  - Currently lists requests, pandas, and a malformed combined line "python-dotenvpip install requests".
+  - Does not cleanly declare FastAPI, uvicorn, python-multipart, or other backend dependencies.
+
+- requirements_frontend.txt
+  - Exists in workspace but is not necessary for a static frontend-only deployment.
+
+- output.csv
+  - Generated result CSV containing enriched contact rows.
+  - Example row snippet includes LinkedIn URL and city values.
+
+Important Notes:
+- The current system is set up to use FastAPI and subprocess execution, but the frontend expects an API endpoint /results that is not enabled.
+- The backend upload path copies the uploaded file to SPS-BMS1.xlsx in the project root because the script depends on that filename.
+- The existing enrichment script contains commented-out older versions and duplicate definitions, but the active run path begins at the bottom of the file.
+- No existing project files were modified when generating this report.
+
+Usage:
+1. Run the FastAPI server (e.g. uvicorn app:app --reload).
+2. Open the frontend in a browser at the server root.
+3. Upload an Excel file with contact data.
+4. Start enrichment.
+5. Download output.csv when processing completes.
+
+Issues to address:
+- Fix requirements.txt to include proper backend dependencies.
+- Enable or implement /results in app.py if frontend data display is needed.
+- Confirm the enrichment script has working API keys and required environment variables for SERPer, Apify, and OpenRouter if those features are intended to run.
+
+## One-person enrichment flow
+
+For a single contact, the pipeline does these main steps:
+
+1. **Read the contact row**
+   - It loads the input file and reads the person’s `name`, `company`/`organization`, and optionally `email` and `city`.
+
+2. **Build LinkedIn search queries**
+   - First it constructs:
+     - `site:linkedin.com/in "{name}" "{company}"`
+   - Then a fallback:
+     - `{name} LinkedIn`
+   - And if available, it may also try:
+     - `"{email}"`
+
+3. **Search Google/Serper**
+   - It sends each query to the SERPER search API.
+   - It inspects the returned organic results.
+   - It looks for the first result containing `linkedin.com/in/`.
+
+4. **Extract the LinkedIn profile URL**
+   - Once a LinkedIn page is found, it treats that as the profile URL.
+   - It can then pass that URL to the LinkedIn scraping actor.
+
+5. **Scrape LinkedIn details**
+   - It sends the profile URL to Apify’s LinkedIn actor.
+   - The actor returns profile fields such as name, headline/title, location, company, summary, experience, etc.
+
+6. **Gather local context**
+   - If a `city` is known, it also runs local search queries:
+     - `"{organization}" "{city}" initiatives`
+     - `"{organization}" "{city}" projects`
+     - `"{organization}" "{city}" priorities`
+     - `"{organization}" "{city}" recent news`
+   - These are used to collect related web results that help validate the person’s organization and local relevance.
+
+7. **Build the final output**
+   - The code may combine:
+     - LinkedIn profile data
+     - local search snippets
+     - any classification logic
+   - Then it writes the enriched result into output.csv.
+
+## What each search is for
+
+- `site:linkedin.com/in "Name" "Company"`
+  - Most precise attempt to find the person’s LinkedIn profile.
+- `Name LinkedIn`
+  - Broader fallback if the exact company-based query did not find a profile.
+- `"organization" "city" initiatives/projects/priorities/recent news`
+  - Contextual search to gather company/local news and operational clues.
+
+## In summary
+
+To find one person’s detail, the script:
+- reads the person’s data,
+- tries precise LinkedIn discovery searches,
+- scrapes the profile if found,
+- and enriches it with local organization context.
+
+If you want, I can also describe exactly which code blocks in linkedin_finder.py handle each step.
